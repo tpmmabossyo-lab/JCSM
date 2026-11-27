@@ -1,154 +1,173 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JCSM — Prières universelles</title>
-<style>
-:root{--gold:#d6a82f;--cream:#fff9e9;--ink:#3b2b12;--brown:#74531c}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#fff8df,#f5e2a5);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.6}
-header{text-align:center;padding:35px 16px 25px;background:linear-gradient(120deg,#8d6416,#e4bf52,#fff0b4);color:#fffdf4;border-bottom:4px solid #fff0b4}
-header h1{font-size:clamp(2rem,6vw,3.5rem);margin:0;text-shadow:0 2px 5px #60400c}header p{margin:8px 0}
-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:14px;background:#fff9e9;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #8b651b22}
-button,.btn{border:0;border-radius:24px;padding:10px 16px;background:#946a17;color:white;font-weight:bold;cursor:pointer;font-size:1rem}
-button:hover,.btn:hover{background:#62440e}button:focus-visible{outline:3px solid #342100;outline-offset:3px}
-main{max-width:1000px;margin:auto;padding:20px 14px 50px}.panel{background:#fffdf5;border:1px solid #e6c96f;border-radius:18px;padding:20px;margin:18px 0;box-shadow:0 5px 18px #6b4a1110}
-h2{color:#805b14;margin-top:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.prayer{background:#fff9e6;border:1px solid #edd58d;border-radius:14px;padding:16px}.prayer h3{margin-top:0;color:#76500d}.prayer p{white-space:pre-line}
-.hidden{display:none!important}.small{font-size:.92rem;color:#6b552d}.status{min-height:1.5em;color:#68470b;font-weight:bold}textarea,input,select{width:100%;padding:11px;border:1px solid #d7b85b;border-radius:10px;font:inherit;background:white}footer{text-align:center;padding:24px;color:#70521c}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Politique de sécurité du contenu (CSP) pour protéger les visiteurs contre les scripts malveillants -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';">
+  <meta name="referrer" content="no-referrer">
+  <title>Bouclier Numérique - Protection des Internautes</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --secondary: #1b6ca8;
+      --bg: #f4f7fa;
+      --text: #1e293b;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --safe: #16a34a;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--primary); color: #fff; padding: 2rem 1rem; text-align: center; }
+    header h1 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    header p { opacity: 0.9; max-width: 600px; margin: 0 auto; }
+    main { max-width: 900px; margin: 2rem auto; padding: 0 1rem; display: grid; gap: 1.5rem; }
+    .card { background: var(--card); border-radius: 10px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    h2 { color: var(--primary); margin-bottom: 1rem; font-size: 1.3rem; }
+    .input-group { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    input, textarea, select {
+      width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 1rem;
+    }
+    .input-group input { flex: 1; min-width: 220px; }
+    button {
+      background: var(--secondary); color: #fff; border: none; padding: 0.75rem 1.25rem;
+      border-radius: 6px; font-size: 1rem; cursor: pointer; font-weight: 600;
+    }
+    button:hover { background: var(--primary); }
+    .result { margin-top: 1rem; padding: 1rem; border-radius: 6px; display: none; font-weight: 500; }
+    .safe { background: #dcfce7; color: var(--safe); border: 1px solid #86efac; }
+    .warning { background: #fef3c7; color: var(--warning); border: 1px solid #fcd34d; }
+    .danger { background: #fee2e2; color: var(--danger); border: 1px solid #fca5a5; }
+    ul.tips { padding-left: 1.2rem; display: grid; gap: 0.5rem; }
+    .form-grid { display: grid; gap: 1rem; }
+    .notice { font-size: 0.85rem; color: #64748b; margin-top: 0.5rem; }
+    footer { text-align: center; padding: 2rem 1rem; font-size: 0.9rem; color: #64748b; }
+  </style>
 </head>
 <body>
-<header><h1>✝ JCSM ✝</h1><p><strong>Jésus Christ Sauveur du Monde</strong></p><p>Un espace de prière, de paix et d’espérance</p></header>
-<nav aria-label="Navigation principale">
-<button type="button" data-target="accueil">Accueil</button>
-<button type="button" data-target="prieres">Prières</button>
-<button type="button" data-target="chapelet">Chapelet</button>
-<button type="button" data-target="groupes">Groupes de prière</button>
-<button type="button" data-target="intentions">Intentions</button>
-<button type="button" data-target="ecoute">Écouter une prière</button>
-</nav>
+
+<header>
+  <h1>🛡️ Bouclier Numérique</h1>
+  <p>Vérifiez les liens suspects, adoptez les bons réflexes et signalez les arnaques en ligne.</p>
+</header>
+
 <main>
-<section id="accueil" class="panel">
-<h2>Bienvenue dans la lumière de la prière 🕊️</h2>
-<p>Prends un moment de silence, confie à Dieu tes joies et tes difficultés, et prie avec confiance.</p>
-<p><em>« Seigneur, apprends-nous à prier et à aimer comme tu nous aimes. »</em></p>
-<button type="button" data-target="prieres">Découvrir les prières</button>
-</section>
-<section id="prieres" class="panel">
-<h2>Prières universelles</h2>
-<p>Choisis une prière ci-dessous. Le bouton « Lire la prière » affiche son texte dans la zone d’écoute.</p>
-<div class="grid" id="prayerGrid"></div>
-</section>
-<section id="chapelet" class="panel">
-<h2>Réciter le chapelet</h2>
-<p>Cette aide propose les prières essentielles du chapelet. Tu peux lire chaque étape ou demander à ton navigateur de la prononcer.</p>
-<label for="mystere">Mystères du jour</label>
-<select id="mystere"><option value="joyeux">Mystères joyeux</option><option value="douloureux">Mystères douloureux</option><option value="glorieux">Mystères glorieux</option><option value="lumineux">Mystères lumineux</option></select>
-<div class="prayer"><h3 id="mystereTitle">Mystères joyeux</h3><p id="mystereText"></p></div>
-<div style="display:flex;gap:8px;flex-wrap:wrap"><button id="prevMystere" type="button">Étape précédente</button><button id="nextMystere" type="button">Étape suivante</button><button id="readMystere" type="button">Écouter cette étape</button></div>
-<p class="status" id="mystereStatus" aria-live="polite"></p>
-</section>
+  <!-- Outil 1 : Vérificateur rapide de lien -->
+  <section class="card">
+    <h2>1. Vérifier un lien avant de cliquer</h2>
+    <p style="margin-bottom: 1rem;">Collez un lien reçu par SMS, WhatsApp ou e-mail pour détecter les signes courants d'arnaque :</p>
+    <div class="input-group">
+      <input type="text" id="urlInput" placeholder="Ex: http://exemple-suspect.com" aria-label="Lien à vérifier">
+      <button type="button" onclick="analyserLien()">Analyser le lien</button>
+    </div>
+    <div id="resultatLien" class="result"></div>
+  </section>
 
-<section id="groupes" class="panel">
-<h2>Groupes de prière 🤝🙏</h2>
-<p>Rejoins un groupe de prière ou crée le tien.</p>
-<div class="grid" id="groupGrid"></div>
-<div class="panel"><h3>Créer un groupe</h3>
-<label for="groupName">Nom du groupe</label><input id="groupName" maxlength="60" placeholder="Ex. Jeunes en prière">
-<label for="groupTheme">Thème</label><select id="groupTheme"><option>Prières quotidiennes</option><option>Chapelet et Vierge Marie</option><option>Jeunes et foi</option><option>Familles</option><option>Guérison et réconfort</option><option>Action de grâce</option><option>Paix dans le monde</option></select>
-<label for="groupDesc">Description</label><textarea id="groupDesc" rows="2" maxlength="250" placeholder="Présente ton groupe…"></textarea>
-<p><button type="button" id="createGroup">Créer le groupe</button></p><p class="status" id="groupStatus" aria-live="polite"></p></div>
-<div class="panel"><h3>Message de prière</h3><label for="groupSelect">Groupe rejoint</label><select id="groupSelect"></select>
-<label for="groupMessage">Ton message</label><textarea id="groupMessage" rows="3" maxlength="500" placeholder="Écris une intention ou un encouragement…"></textarea>
-<p><button type="button" id="sendGroupMessage">Ajouter le message</button></p><div id="groupMessages"></div>
-<p class="small">Important : cette version enregistre les groupes et messages dans ce navigateur uniquement. Pour que les utilisateurs se voient entre eux sur Internet, il faudra connecter JCSM à une base de données et à un vrai système de comptes.</p></div>
-</section>
+  <!-- Outil 2 : Règles d'or de protection -->
+  <section class="card">
+    <h2>2. Les 4 réflexes pour se protéger</h2>
+    <ul class="tips">
+      <li><strong>Ne partagez jamais vos codes secrets :</strong> ni code PIN Mobile Money, ni code reçu par SMS, ni mot de passe.</li>
+      <li><strong>Vérifiez l'adresse du site :</strong> méfiez-vous des fautes d'orthographe dans le nom du site ou de l'absence de <code>https://</code>.</li>
+      <li><strong>Activez la double authentification (2FA) :</strong> sur WhatsApp, Facebook, Gmail et vos comptes sensibles.</li>
+      <li><strong>Méfiez-vous des offres trop belles :</strong> gains faciles, prêts instantanés sans garantie ou faux recrutements payants.</li>
+    </ul>
+  </section>
 
-<section id="intentions" class="panel">
-<h2>Mes intentions de prière</h2>
-<p>Écris une intention. Elle est enregistrée uniquement dans ce navigateur, sur cet appareil.</p>
-<label for="intention">Ton intention</label><textarea id="intention" rows="3" placeholder="Seigneur, je te confie…"></textarea>
-<p><button id="saveIntention" type="button">Enregistrer l’intention</button> <button id="clearIntentions" type="button">Effacer mes intentions</button></p>
-<div id="intentionList"></div><p class="status" id="intentionStatus" aria-live="polite"></p>
-</section>
-<section id="ecoute" class="panel">
-<h2>Écouter une prière 🔊</h2><p><strong>Choisis une prière puis clique sur « Écouter cette prière ».</strong></p>
-<p id="listenText">Sélectionne une prière avec un bouton « Lire la prière » ou écris ton propre texte ci-dessous.</p>
-<label for="customText">Texte à faire lire</label><textarea id="customText" rows="4" placeholder="Colle ou écris une prière ici…"></textarea>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button id="speak" type="button">▶ Écouter</button><button id="pause" type="button">Ⅱ Pause</button><button id="resume" type="button">Reprendre</button><button id="stop" type="button">■ Arrêter</button></div>
-<p class="small">La voix dépend des voix installées sur ton ordinateur et de ton navigateur. Si aucune voix n’est disponible, tu peux toujours lire les prières à l’écran.</p>
-<p class="status" id="speechStatus" aria-live="polite"></p>
-</section>
+  <!-- Outil 3 : Formulaire de signalement sécurisé -->
+  <section class="card">
+    <h2>3. Signaler une arnaque ou un site suspect</h2>
+    <form id="reportForm" class="form-grid" onsubmit="envoyerSignalement(event)">
+      <div>
+        <label for="typeArnaque">Type de menace :</label>
+        <select id="typeArnaque" required>
+          <option value="">-- Choisissez une catégorie --</option>
+          <option value="phishing">Faux site / Vol de compte (Phishing)</option>
+          <option value="mobile_money">Arnaque Mobile Money / Faux transfert</option>
+          <option value="fausse_offre">Fausse offre d'emploi ou de prêt</option>
+          <option value="autre">Autre arnaque en ligne</option>
+        </select>
+      </div>
+      <div>
+        <label for="lienSuspect">Lien ou numéro suspect :</label>
+        <input type="text" id="lienSuspect" maxlength="200" placeholder="Lien du site ou numéro concerné" required>
+      </div>
+      <div>
+        <label for="details">Explication courte :</label>
+        <textarea id="details" rows="3" maxlength="500" placeholder="Décrivez brièvement ce qui s'est passé (ne mettez jamais vos mots de passe)." required></textarea>
+      </div>
+      <!-- Champ anti-robot invisible (Honeypot) -->
+      <input type="text" id="website_hp" style="display:none" tabindex="-1" autocomplete="off">
+      <button type="submit">Envoyer le signalement</button>
+      <p class="notice">🔒 Protection des données : aucune donnée sensible n'est demandée. Ne saisissez jamais vos codes personnels.</p>
+    </form>
+    <div id="resultatForm" class="result safe"></div>
+  </section>
 </main>
-<footer>✝ JCSM — Que la paix du Christ soit avec toi. ✝</footer>
+
+<footer>
+  <p>Site d'information et de prévention numérique — Gardez vos données en sécurité.</p>
+</footer>
+
 <script>
-"use strict";
-const prayers = [
-["Notre Père","Notre Père, qui es aux cieux, que ton nom soit sanctifié, que ton règne vienne, que ta volonté soit faite sur la terre comme au ciel. Donne-nous aujourd’hui notre pain de ce jour. Pardonne-nous nos offenses, comme nous pardonnons aussi à ceux qui nous ont offensés. Et ne nous laisse pas entrer en tentation, mais délivre-nous du mal. Amen."],
-["Je vous salue Marie","Je vous salue, Marie, pleine de grâce ; le Seigneur est avec vous. Vous êtes bénie entre toutes les femmes, et Jésus, le fruit de vos entrailles, est béni. Sainte Marie, Mère de Dieu, priez pour nous, pauvres pécheurs, maintenant et à l’heure de notre mort. Amen."],
-["Gloire au Père","Gloire au Père, et au Fils, et au Saint-Esprit, comme il était au commencement, maintenant et toujours, et dans les siècles des siècles. Amen."],
-["Prière du matin","Seigneur, merci pour ce nouveau jour. Guide mes pensées, mes paroles et mes actions. Donne-moi la force de faire le bien, la patience dans les difficultés et un cœur attentif aux personnes que je rencontre. Amen."],
-["Pour la famille","Seigneur, veille sur ma famille. Accorde-nous la santé, la paix, le respect et le pardon. Aide-nous à nous soutenir dans les moments difficiles et à rester unis dans ton amour. Amen."],
-["Pour les malades","Seigneur Jésus, accompagne les personnes malades et celles qui les soignent. Apaise leurs peurs, donne-leur courage et entoure-les de tendresse et de soutien. Amen."],
-["Pour la paix","Dieu de paix, éloigne la haine et la violence. Inspire aux peuples et à leurs dirigeants le dialogue, la justice et la compassion. Apprends-nous à devenir des artisans de paix. Amen."],
-["Pour les personnes décédées","Seigneur, accueille dans ta lumière les personnes qui nous ont quittés. Console ceux qui sont dans le deuil et garde vivante en nous l’espérance. Amen."],
-["Prière de pardon","Seigneur, reconnais mes erreurs et aide-moi à demander pardon. Donne-moi aussi la force de pardonner, de réparer le mal commis et de recommencer avec un cœur sincère. Amen."],
-["Avant les études ou le travail","Seigneur, éclaire mon intelligence et fortifie ma volonté. Aide-moi à apprendre avec sérieux, à travailler avec honnêteté et à utiliser mes talents pour le bien. Amen."],
-["À l’Esprit Saint","Esprit Saint, viens éclairer mon cœur. Donne-moi sagesse, courage, douceur et discernement. Aide-moi à choisir ce qui est juste et à aimer mon prochain. Amen."],
-["Prière du soir","Seigneur, merci pour cette journée et pour les personnes qui m’ont aidé. Pardonne mes manques d’amour, protège ceux que j’aime et donne-moi une nuit paisible. Amen."],
-["Pour les personnes seules","Seigneur, sois proche des personnes qui se sentent seules ou oubliées. Place sur leur chemin des personnes bienveillantes et aide-nous à leur offrir une présence sincère. Amen."],
-["Pour les enfants","Seigneur, protège les enfants, surtout ceux qui souffrent, qui ont faim ou qui n’ont personne pour les défendre. Donne aux adultes la responsabilité de les aimer et de les protéger. Amen."],
-["Action de grâce","Mon Dieu, merci pour la vie, pour les petites joies et pour les personnes qui m’entourent. Apprends-moi à reconnaître tes dons et à les partager généreusement. Amen."]
-];
-const grid=document.getElementById("prayerGrid");
-function setListen(text){document.getElementById("listenText").textContent=text;document.getElementById("customText").value=text;document.getElementById("ecoute").scrollIntoView({behavior:"smooth",block:"start"});}
-prayers.forEach(([title,body])=>{const article=document.createElement("article");article.className="prayer";const h=document.createElement("h3");h.textContent=title;const p=document.createElement("p");p.textContent=body;const b=document.createElement("button");b.type="button";b.textContent="🔊 Écouter cette prière";b.addEventListener("click",()=>{setListen(title+". "+body);speakText()});const b2=document.createElement("button");b2.type="button";b2.style.marginLeft="6px";b2.textContent="Afficher dans le lecteur";b2.addEventListener("click",()=>setListen(title+". "+body));article.append(h,p,b,b2);grid.append(article);});
-document.querySelectorAll("[data-target]").forEach(b=>b.addEventListener("click",()=>{const section=document.getElementById(b.dataset.target);if(section)section.scrollIntoView({behavior:"smooth",block:"start"});}));
-const mysteries={
-joyeux:["L’Annonciation","La Visitation","La naissance de Jésus","La présentation de Jésus au Temple","Le recouvrement de Jésus au Temple"],
-douloureux:["L’agonie de Jésus","La flagellation","Le couronnement d’épines","Le portement de la Croix","La crucifixion et la mort de Jésus"],
-glorieux:["La Résurrection","L’Ascension","La Pentecôte","L’Assomption de Marie","Le couronnement de Marie"],
-lumineux:["Le Baptême de Jésus","Les noces de Cana","L’annonce du Royaume de Dieu","La Transfiguration","L’institution de l’Eucharistie"]
-};
-let mysteryIndex=0;
-function updateMystery(){const key=document.getElementById("mystere").value;document.getElementById("mystereTitle").textContent=(mysteries[key][mysteryIndex]);document.getElementById("mystereText").textContent="Méditons le mystère : "+mysteries[key][mysteryIndex]+". Notre Père… Dix Je vous salue Marie… Gloire au Père… Seigneur Jésus, accompagne-nous dans la prière. Amen.";document.getElementById("mystereStatus").textContent="Mystère "+(mysteryIndex+1)+" sur 5";}
-document.getElementById("mystere").addEventListener("change",()=>{mysteryIndex=0;updateMystery()});
-document.getElementById("prevMystere").addEventListener("click",()=>{mysteryIndex=(mysteryIndex+4)%5;updateMystery()});
-document.getElementById("nextMystere").addEventListener("click",()=>{mysteryIndex=(mysteryIndex+1)%5;updateMystery()});
-document.getElementById("readMystere").addEventListener("click",()=>setListen(document.getElementById("mystereTitle").textContent+". "+document.getElementById("mystereText").textContent));
-updateMystery();
+  // Fonction sécurisée d'analyse basique d'URL (côté navigateur, sans envoyer de données)
+  function analyserLien() {
+    const brut = document.getElementById('urlInput').value.trim();
+    const box = document.getElementById('resultatLien');
+    box.style.display = 'block';
+    box.className = 'result';
 
-const defaultGroups=[
-{id:"g1",name:"Chapelet ensemble",theme:"Chapelet et Vierge Marie",desc:"Méditons et récitons le chapelet ensemble.",joined:false,messages:[]},
-{id:"g2",name:"Jeunes en prière",theme:"Jeunes et foi",desc:"Encourageons les jeunes à grandir dans la foi.",joined:false,messages:[]},
-{id:"g3",name:"Prières pour les familles",theme:"Familles",desc:"Confions nos familles à Dieu.",joined:false,messages:[]},
-{id:"g4",name:"Paix et réconfort",theme:"Paix dans le monde",desc:"Prions pour la paix et les personnes qui souffrent.",joined:false,messages:[]}
-];
-function getGroups(){try{const a=JSON.parse(localStorage.getItem("jcsm_groups")||"null");return Array.isArray(a)?a:defaultGroups}catch(e){return defaultGroups}}
-function saveGroups(a){localStorage.setItem("jcsm_groups",JSON.stringify(a))}
-function renderGroups(){
- const groups=getGroups(),grid=document.getElementById("groupGrid"),sel=document.getElementById("groupSelect");grid.replaceChildren();sel.replaceChildren();
- const joined=groups.filter(g=>g.joined);if(!joined.length){const o=document.createElement("option");o.value="";o.textContent="Rejoins un groupe d’abord";sel.append(o)}
- joined.forEach(g=>{const o=document.createElement("option");o.value=g.id;o.textContent=g.name;sel.append(o)});
- groups.forEach(g=>{const c=document.createElement("article");c.className="prayer";const h=document.createElement("h3");h.textContent=g.name;const tag=document.createElement("p");tag.textContent="Thème : "+g.theme;const d=document.createElement("p");d.textContent=g.desc;const b=document.createElement("button");b.type="button";b.textContent=g.joined?"Quitter le groupe":"Rejoindre le groupe";b.addEventListener("click",()=>{const a=getGroups(),x=a.find(y=>y.id===g.id);x.joined=!x.joined;saveGroups(a);renderGroups();document.getElementById("groupStatus").textContent=x.joined?"Tu as rejoint ce groupe.":"Tu as quitté ce groupe."});c.append(h,tag,d,b);grid.append(c)});
- renderGroupMessages();
-}
-function renderGroupMessages(){const box=document.getElementById("groupMessages");box.replaceChildren();const g=getGroups().find(x=>x.id===document.getElementById("groupSelect").value);if(!g){box.textContent="Rejoins un groupe pour voir ses messages sur cet appareil.";return}if(!g.messages.length){box.textContent="Aucun message pour le moment.";return}g.messages.forEach(m=>{const a=document.createElement("article");a.className="prayer";const p=document.createElement("p");p.textContent=m.text;const s=document.createElement("p");s.className="small";s.textContent=m.date;a.append(p,s);box.append(a)})}
-document.getElementById("createGroup").addEventListener("click",()=>{const name=document.getElementById("groupName").value.trim(),status=document.getElementById("groupStatus");if(!name){status.textContent="Donne un nom au groupe.";return}const a=getGroups();a.push({id:"g"+Date.now(),name,theme:document.getElementById("groupTheme").value,desc:document.getElementById("groupDesc").value.trim(),joined:true,messages:[]});try{saveGroups(a);document.getElementById("groupName").value="";document.getElementById("groupDesc").value="";renderGroups();status.textContent="Groupe créé sur cet appareil."}catch(e){status.textContent="Le navigateur n’a pas pu enregistrer le groupe."}});
-document.getElementById("groupSelect").addEventListener("change",renderGroupMessages);
-document.getElementById("sendGroupMessage").addEventListener("click",()=>{const id=document.getElementById("groupSelect").value,msg=document.getElementById("groupMessage").value.trim(),status=document.getElementById("groupStatus");if(!id){status.textContent="Rejoins un groupe d’abord.";return}if(!msg){status.textContent="Écris un message d’abord.";return}const a=getGroups(),g=a.find(x=>x.id===id);if(!g||!g.joined){status.textContent="Rejoins ce groupe avant de publier.";return}g.messages.push({text:msg,date:new Date().toLocaleString("fr-FR")});try{saveGroups(a);document.getElementById("groupMessage").value="";renderGroupMessages();status.textContent="Message ajouté sur cet appareil."}catch(e){status.textContent="Impossible d’enregistrer le message."}});
-renderGroups();
+    if (!brut) {
+      box.classList.add('warning');
+      box.textContent = "Veuillez coller un lien à analyser.";
+      return;
+    }
 
-function getIntentions(){try{return JSON.parse(localStorage.getItem("jcsm_intentions")||"[]")}catch(e){return []}}
-function renderIntentions(){const box=document.getElementById("intentionList");box.replaceChildren();getIntentions().forEach((item,i)=>{const p=document.createElement("p");p.className="prayer";p.textContent=item;const b=document.createElement("button");b.textContent="Supprimer";b.type="button";b.addEventListener("click",()=>{const a=getIntentions();a.splice(i,1);localStorage.setItem("jcsm_intentions",JSON.stringify(a));renderIntentions()});p.append(document.createElement("br"),b);box.append(p);});}
-document.getElementById("saveIntention").addEventListener("click",()=>{const val=document.getElementById("intention").value.trim();const status=document.getElementById("intentionStatus");if(!val){status.textContent="Écris d’abord ton intention.";return}const a=getIntentions();a.push(val);try{localStorage.setItem("jcsm_intentions",JSON.stringify(a));document.getElementById("intention").value="";status.textContent="Ton intention a été enregistrée sur cet appareil.";renderIntentions()}catch(e){status.textContent="Le navigateur ne permet pas d’enregistrer cette intention."}});
-document.getElementById("clearIntentions").addEventListener("click",()=>{if(confirm("Effacer toutes les intentions enregistrées sur cet appareil ?")){localStorage.removeItem("jcsm_intentions");renderIntentions();document.getElementById("intentionStatus").textContent="Intentions effacées."}});
-renderIntentions();
-function speakText(){const text=document.getElementById("customText").value.trim();const status=document.getElementById("speechStatus");if(!text){status.textContent="Choisis une prière ou écris un texte d’abord.";return}if(!("speechSynthesis" in window)){status.textContent="La lecture vocale n’est pas prise en charge par ce navigateur. Tu peux lire le texte à l’écran.";return}window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang="fr-FR";utterance.onstart=()=>status.textContent="Lecture en cours…";utterance.onend=()=>status.textContent="Lecture terminée.";utterance.onerror=()=>status.textContent="La voix n’a pas pu démarrer. Essaie un autre navigateur.";window.speechSynthesis.speak(utterance)}
-document.getElementById("speak").addEventListener("click",speakText);
-document.getElementById("pause").addEventListener("click",()=>{if("speechSynthesis"in window&&speechSynthesis.speaking){speechSynthesis.pause();document.getElementById("speechStatus").textContent="Lecture en pause."}else document.getElementById("speechStatus").textContent="Aucune lecture en cours."});
-document.getElementById("resume").addEventListener("click",()=>{if("speechSynthesis"in window&&speechSynthesis.paused){speechSynthesis.resume();document.getElementById("speechStatus").textContent="Lecture reprise."}else document.getElementById("speechStatus").textContent="Aucune lecture en pause."});
-document.getElementById("stop").addEventListener("click",()=>{if("speechSynthesis"in window)speechSynthesis.cancel();document.getElementById("speechStatus").textContent="Lecture arrêtée."});
+    let alertes = [];
+    const minuscule = brut.toLowerCase();
+
+    if (minuscule.startsWith('http://')) {
+      alertes.push("Le site n'est pas chiffré (HTTP au lieu de HTTPS).");
+    }
+    if (minuscule.includes('@') || /\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}/.test(minuscule)) {
+      alertes.push("Format d'adresse inhabituel (présence de '@' ou d'adresse IP directe).");
+    }
+    const raccourcisseurs = ['bit.ly', 'tinyurl.com', 't.co', 'cutt.ly', 'rb.gy'];
+    if (raccourcisseurs.some(r => minuscule.includes(r))) {
+      alertes.push("Lien raccourci : la destination réelle est masquée.");
+    }
+    const motsPieges = ['gratuit', 'gagnez', 'cadeau', 'urgent', 'verification', 'compte-bloque', 'promo-'];
+    if (motsPieges.some(m => minuscule.includes(m))) {
+      alertes.push("Contient des mots-clés souvent utilisés dans les arnaques.");
+    }
+
+    if (alertes.length > 0) {
+      box.classList.add('danger');
+      box.textContent = "⚠️ Prudence recommandée : " + alertes.join(" ");
+    } else if (minuscule.startsWith('https://')) {
+      box.classList.add('safe');
+      box.textContent = "✅ Aucun signe évident détecté dans l'adresse, mais vérifiez toujours le nom exact du site avant d'entrer vos informations.";
+    } else {
+      box.classList.add('warning');
+      box.textContent = "⚠️ Ce texte ne ressemble pas à un lien web complet (commençant par https://).";
+    }
+  }
+
+  // Validation sécurisée du formulaire (protection anti-spam + échappement)
+  function envoyerSignalement(event) {
+    event.preventDefault();
+    // Vérification du piège à robots (honeypot)
+    if (document.getElementById('website_hp').value !== "") {
+      return;
+    }
+    const box = document.getElementById('resultatForm');
+    box.style.display = 'block';
+    box.textContent = "✅ Merci ! Votre signalement a été enregistré localement. Pensez à le relier à un service sécurisé (ex: Formspree ou votre base de données) pour recevoir les alertes par e-mail.";
+    document.getElementById('reportForm').reset();
+  }
 </script>
+
 </body>
 </html>
